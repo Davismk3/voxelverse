@@ -7,10 +7,10 @@
 </p>
 
 <p align="center">
-  <a href="https://davismk3.itch.io/voxelverse">Play on itch.io</a> ·
+  <a href="https://davismk3.itch.io/voxelverse">Play Now!</a> ·
   <a href="https://www.youtube.com/watch?v=E6bTc7cDSr4">YouTube</a> ·
   <a href="https://discord.gg/6ZAcz5FZm">Discord</a> ·
-  <a href="https://arxiv.org/abs/2610.00301">River paper</a>
+  <a href="https://arxiv.org/abs/2610.00301">Plate-Local River Paper</a>
 </p>
 
 <p align="center">
