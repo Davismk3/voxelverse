@@ -83,8 +83,8 @@ Forks and mods are welcome. Bug reports are appreciated; open an issue with your
 ## Related work
 
 - **Paper:** M. Davis, *Plate-Local River Generation: Deterministic, Terrain-Aware, Downhill-Flowing Rivers for Infinite Procedural Worlds*, [arXiv:2610.00301](https://arxiv.org/abs/2610.00301)
-- **River generation reference code:** [GITHUB_LINK_HERE]
-- **Engine template:** [GITHUB_LINK_HERE]
+- **River generation reference code:** [plate-local-river-generation](https://github.com/Davismk3/plate-local-river-generation)
+- **Engine template:** [light-game-framework](https://github.com/Davismk3/light-game-framework)
 
 ## Licenses
 
