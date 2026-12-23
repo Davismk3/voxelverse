@@ -1,0 +1,252 @@
+#pragma once
+
+enum class CubeId {
+
+    // Gasses
+    Air,
+    Plasma_White,
+    Plasma_Red,
+    Plasma_Blue,
+    Plasma_Cold, 
+    Hydrogen,
+    Steam,
+    HydrocarbonGas,
+
+    // Soils
+    PeatyDirt,
+    LoamyDirt,
+    SiltyDirt,
+    SandyDirt,
+    CoarseSand,
+    VolcanicSand,
+    Gravel,
+    Snow,
+    Salt,
+
+    // Powders
+    FineSand,
+    GlassyDust,
+    StoneyDust,
+    CarbonDust,
+    FerricDust,
+    SulfurDust,
+    TholinDust,
+    FrozenDust,
+
+    // Differentiated Stones
+    Slate,
+    Shale,
+    Basalt,
+    Limestone,
+    Sandstone,
+    Granite,
+
+    // Undifferentiated Stones
+    IcyAsteroid,
+    CarbonAsteroid,
+    StoneyAsteroid,
+    MetalicAsteroid,
+    Olivine,
+
+    // Ices
+    WaterIce,
+    DryIce,
+    ExoticIce,
+    Obsidian,
+
+    // Liquids
+    FreshWater_Full,
+    FreshWater_Half,
+    SaltWater_Full,
+    SaltWater_Half,
+    Hydrocarbon_Full,
+    Hydrocarbon_Half,
+    Lava_Full,
+    Lava_Half,
+
+    // Woods
+    SoftLog,
+    FirmLog,
+    HardLog,
+    // -
+    SoftSticks,
+    FirmSticks,
+    HardSticks,
+    // -
+    SoftPlanks,
+    FirmPlanks,
+    HardPlanks,
+
+    // Leaves
+    LushConifer,
+    LushEvergreen,
+    LushDeciduous,
+    LushDry,
+    LushPalm,
+    // -
+    DullDeciduous,
+    // -
+    DeadConifer,
+    DeadEvergreen,
+    DeadDeciduous,
+    DeadDry,
+    DeadPalm,
+
+    // Soil-Grass Combinations
+    PeatyDirt_LushGrass,
+    LoamyDirt_LushGrass,
+    SiltyDirt_LushGrass,
+    SandyDirt_LushGrass,
+    // -
+    PeatyDirt_DullGrass,
+    LoamyDirt_DullGrass,
+    SiltyDirt_DullGrass,
+    SandyDirt_DullGrass,
+    // - 
+    PeatyDirt_DeadGrass,
+    LoamyDirt_DeadGrass,
+    SiltyDirt_DeadGrass,
+    SandyDirt_DeadGrass,
+
+    // Lights
+    Spotlight,
+    Spotlight_Red,
+    LightBulb_Red,
+    LightBulb_Green,
+    LightBulb_Blue,
+    LightBulb_Yellow,
+    LightBulb_Cyan,
+    LightBulb_Magenta,
+    LightBulb_Orange,
+    LightBulb_LightBlue,
+    LightBulb_Purple,
+    LightBulb_White,
+    LightBulb_Black,
+
+    Steel,
+    Copper,
+    Silver,
+    Gold, 
+    SteelScaffolding,
+    CopperWires,
+    SilverWires,
+    GoldWires, 
+    Glass,
+
+    // Colored Planks
+    SoftPlanks_White,
+    SoftPlanks_LightGray,
+    SoftPlanks_DarkGray,
+    SoftPlanks_Black,
+
+    SoftPlanks_Red,
+    SoftPlanks_Orange,
+    SoftPlanks_Yellow,
+    SoftPlanks_Green,
+    SoftPlanks_Cyan,
+    SoftPlanks_Azure,
+    SoftPlanks_Blue,
+    SoftPlanks_Purple,
+    SoftPlanks_Magenta,
+
+    SoftPlanks_Pink,
+    SoftPlanks_Crimson,
+    SoftPlanks_Beige,
+    SoftPlanks_Brown,
+    SoftPlanks_Olive,
+    SoftPlanks_Evergreen,
+    SoftPlanks_Navy,
+
+    // Colored Concrete
+    Concrete_White,
+    Concrete_LightGray,
+    Concrete_DarkGray,
+    Concrete_Black,
+
+    Concrete_Red,
+    Concrete_Orange,
+    Concrete_Yellow,
+    Concrete_Green,
+    Concrete_Cyan,
+    Concrete_Azure,
+    Concrete_Blue,
+    Concrete_Purple,
+    Concrete_Magenta,
+
+    Concrete_Pink,
+    Concrete_Crimson,
+    Concrete_Beige,
+    Concrete_Brown,
+    Concrete_Olive,
+    Concrete_Evergreen,
+    Concrete_Navy,
+
+    // Colored Plastic
+    Plastic_White,
+    Plastic_LightGray,
+    Plastic_DarkGray,
+    Plastic_Black,
+
+    Plastic_Red,
+    Plastic_Orange,
+    Plastic_Yellow,
+    Plastic_Green,
+    Plastic_Cyan,
+    Plastic_Azure,
+    Plastic_Blue,
+    Plastic_Purple,
+    Plastic_Magenta,
+
+    Plastic_Pink,
+    Plastic_Crimson,
+    Plastic_Beige,
+    Plastic_Brown,
+    Plastic_Olive,
+    Plastic_Evergreen,
+    Plastic_Navy,
+
+    // Colored Firm-Wood Planks
+    FirmPlanks_White,
+    FirmPlanks_LightGray,
+    FirmPlanks_DarkGray,
+    FirmPlanks_Black,
+    FirmPlanks_Red,
+    FirmPlanks_Orange,
+    FirmPlanks_Yellow,
+    FirmPlanks_Green,
+    FirmPlanks_Cyan,
+    FirmPlanks_Azure,
+    FirmPlanks_Blue,
+    FirmPlanks_Purple,
+    FirmPlanks_Magenta,
+    FirmPlanks_Pink,
+    FirmPlanks_Crimson,
+    FirmPlanks_Beige,
+    FirmPlanks_Brown,
+    FirmPlanks_Olive,
+    FirmPlanks_Evergreen,
+    FirmPlanks_Navy,
+    // Colored Hard-Wood Planks
+    HardPlanks_White,
+    HardPlanks_LightGray,
+    HardPlanks_DarkGray,
+    HardPlanks_Black,
+    HardPlanks_Red,
+    HardPlanks_Orange,
+    HardPlanks_Yellow,
+    HardPlanks_Green,
+    HardPlanks_Cyan,
+    HardPlanks_Azure,
+    HardPlanks_Blue,
+    HardPlanks_Purple,
+    HardPlanks_Magenta,
+    HardPlanks_Pink,
+    HardPlanks_Crimson,
+    HardPlanks_Beige,
+    HardPlanks_Brown,
+    HardPlanks_Olive,
+    HardPlanks_Evergreen,
+    HardPlanks_Navy,
+    COUNT,
+};
+
