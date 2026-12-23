@@ -5,7 +5,7 @@
 
 A voxel sandbox game with procedurally generated cube planets and moons you can walk around, build on, and fly between. Written from scratch in C++ and OpenGL, with no third-party game engine.
 
-**Play:** [itch.io](https://ITCH_LINK_HERE) · **Videos:** [YouTube](https://YOUTUBE_LINK_HERE) · **Community:** [Discord](https://DISCORD_LINK_HERE)
+**Play:** [itch.io]([https://ITCH_LINK_HERE](https://davismk3.itch.io/voxelverse)) · **Videos:** [YouTube](https://www.youtube.com/watch?v=E6bTc7cDSr4) · **Community:** [Discord](https://DISCORD_LINK_HERE)
 
 ---
 
