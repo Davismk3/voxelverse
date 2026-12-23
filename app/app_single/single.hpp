@@ -4,9 +4,9 @@
 #include "../../engine/engine_platform/input.hpp"
 #include "../../engine/engine_render/context.hpp"
 #include "../../engine/engine_utility/time.hpp"
-#include "single_controls/controls_state.hpp"
-#include "single_controls/controls.hpp"
-#include "single_screen/screen.hpp"
+#include "../app_common/common_controls/controls_state.hpp"  // Line slightly edited by Claude Code. (Entry 52)
+#include "../app_common/common_controls/controls.hpp"  // Line slightly edited by Claude Code. (Entry 52)
+#include "../app_common/common_screen/screen.hpp"  // Line slightly edited by Claude Code. (Entry 52)
 
 #include <memory>
 

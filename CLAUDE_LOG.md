@@ -1012,3 +1012,21 @@ Changes:
 - main: the missing-assets dialog no longer tells players to move the folder, since translocation is handled. It remains as a fallback for genuinely missing folders.
 - Tested: a copy of the notarized package marked as downloaded (quarantine attribute from Chrome) and opened with `open` ran from /private/var/folders/.../AppTranslocation/.../Voxelverse.app, with its working folder set to the original Voxelverse-macOS folder; it found its assets and kept running. The dev build and both Release builds compile (the Windows build shows the existing WIN32_LEAN_AND_MEAN redefinition warning). Rebuilt, notarized (accepted) and repackaged with other/scripts/package_applications.sh.
 - Not done: these are undocumented Apple functions; if a future macOS changes them, the lookup falls back and the missing-assets dialog appears again.
+
+Entry 52 - Browser Main Loop And Shared Game Code (web branch)
+
+Date: 2026-12-23
+
+File: app/app_web/web.hpp, app/app_web/web.cpp, app/app_web/web_main.cpp (new); app/app_single/single.hpp and 127 #include lines across app/app_common/ (moved from app/app_single/)
+
+TL;DR: A browser can't run the game's while loop without freezing the tab. The new app_web/ runs the same loop body once per display refresh through emscripten_set_main_loop_arg, and the game code both versions use now lives in app_common/. Done on the web branch at Michael's request; this is a new feature and well over the usual 20-30 line limit, which Michael approved for this session.
+
+Lines: 158 added, 0 significantly edited, 128 slightly edited, 0 removed.
+
+Changes:
+- Moved app_single/single_chunk, single_controls, single_cube, single_item, single_level, single_player, single_screen, single_utility and single_world to app_common/common_chunk ... common_world with git mv. Only #include paths changed (128 lines). app_single/ keeps single.cpp, single.hpp and single_main.cpp.
+- New ApplicationWeb (app_web/web.hpp, web.cpp): the same initialize, processInput, update, render and shutdown as ApplicationSingle. The body of ApplicationSingle::run's loop is the static frame function. run() hands frame to emscripten_set_main_loop_arg and returns. Without Emscripten it calls frame in an ordinary loop, so app_web can be tested on desktop.
+- frame catches exceptions itself, since main has already returned when frames run, and stops the loop when the window closes.
+- New web_main.cpp: no chdirToExecutableDirectory (assets are packaged into Emscripten's virtual file system). The application is static so it outlives main.
+- Tested: the desktop single-player build and a desktop build of app_web compile. The desktop app_web build ran and showed the level creation screen. web.cpp and web_main.cpp reach the engine headers under em++, which stop on _Float16 in engine/engine_render/primitive.hpp.
+- Not done: _Float16 texture coordinates in Vertex (not supported in WebAssembly), shaders (#version 330 core and uniform default values aren't allowed in WebGL2), window hints and glad loading in window.cpp, browser saves (IDBFS), and a web build file. app/app_config.hpp isn't in the repo yet, so neither version builds from the repo alone. other/CMakeLists.txt still globs only app_single/.
