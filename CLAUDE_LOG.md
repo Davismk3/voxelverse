@@ -1032,4 +1032,18 @@ Changes:
 - macOS dylib bundling (BundleGlfw.cmake) now runs only when an installed GLFW is used. A fetched GLFW is linked statically, so there is nothing to bundle.
 - README: removed the vendoring TODO, marked GLFW as optional, said glad and stb are included, and added Linux and Windows steps, marked untested.
 - Tested on macOS: in a fresh clone of the commit, configured, built with Homebrew GLFW, and ran for 6 seconds (the window opened; the only output was the existing "Regular windows do not have icons" GLFW message). The fetch-GLFW fallback (-DCMAKE_DISABLE_FIND_PACKAGE_glfw3=TRUE) also builds, with GLFW linked statically.
-- Not done: Windows (MSVC) and Linux builds are untested. The Windows release is still built by other/scripts/package_applications.sh with the mingw toolchain, which isn't in the repo. The README's gameplay GIF TODO is still open.
+- Not done: Windows (MSVC) and Linux builds are untested. The Windows release is still built by other/scripts/package_applications.sh with the mingw toolchain, which isn't in the repo. The README's gameplay GIF TODO was still open (done in Entry 55).
+
+Entry 55 - Add The Gameplay GIF To The README
+
+Date: 2026-12-31
+
+File: docs/media/gameplay.gif (new), README.md (top of page)
+
+TL;DR: The README had a TODO for a gameplay GIF. Made one from Michael's trailer footage and put it where the TODO was.
+
+Lines: 0 code lines. README: one TODO comment replaced with a centered image.
+
+Changes:
+- Source: other/trailer_shots/ForVideos/20_leave_aerth_north_pole.mp4 from the 2026-11-28 trailer (in voxelverse_experimental_2026-12-09). It flies from the surface above a river up into space and pulls back to show the cube planet.
+- ffmpeg: 2x speed (16 s down to 8 s), 15 fps, 720 px wide, 128-color palette. 3.9 MB.

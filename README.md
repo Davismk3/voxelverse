@@ -24,7 +24,9 @@
 
 Walk around, build on, and fly between procedurally generated cube planets and moons. Voxelverse runs on its own engine, with no third-party game engine underneath.
 
-<!-- TODO: add a gameplay GIF here (e.g. flying from the surface to a moon): ![Gameplay](docs/media/gameplay.gif) -->
+<p align="center">
+  <img src="docs/media/gameplay.gif" alt="Flying from a planet's surface out to space" width="720">
+</p>
 
 ## Features
 
