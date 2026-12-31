@@ -40,8 +40,10 @@ Walk around, build on, and fly between procedurally generated cube planets and m
 
 - A C++17 compiler (Clang, GCC, or MSVC)
 - [CMake](https://cmake.org/) 3.21 or newer
-- [GLFW](https://www.glfw.org/) 3
-- OpenGL
+- OpenGL 3.3
+- [GLFW](https://www.glfw.org/) 3 (optional: if CMake can't find it, GLFW 3.4 is downloaded and built automatically, which needs Git)
+
+glad and stb are included in `app/app_vendor/`, so no other setup is needed.
 
 ## Building from source
 
@@ -49,12 +51,18 @@ Walk around, build on, and fly between procedurally generated cube planets and m
 # macOS (Homebrew)
 brew install cmake glfw
 
+# Linux (Debian/Ubuntu); GLFW is optional, see above
+sudo apt install build-essential cmake libglfw3-dev libgl1-mesa-dev
+
+# Windows: install Visual Studio (Desktop C++) and CMake, then use the same
+# commands below in a Developer PowerShell; the game is build\Release\game_single.exe
+
 cmake -S other -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
+cmake --build build -j --config Release
 ./build/game_single
 ```
 
-<!-- TODO before publishing: vendor glad and stb into this repo (currently read from VOXEL_ENGINE_VENDOR_DIR outside the project) and confirm a clean clone builds on macOS and Windows. Add Windows steps. -->
+The build copies `app/app_assets` and `engine/engine_assets` next to the executable. The macOS steps are tested; the Linux and Windows steps are untested.
 
 ## Project structure
 

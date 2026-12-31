@@ -6,6 +6,7 @@ For changes made or recommended by Claude Code, see [CLAUDE_LOG.md](CLAUDE_LOG.m
 
 ## Unreleased
 
+- The repository now builds from a fresh clone: the CMake build files, the game config and the glad/stb dependencies are included, and the build supports macOS, Windows and Linux (GLFW is downloaded automatically if it isn't installed).
 - Faster chunk loading: chunks that need lighting and meshing are now tracked as they are generated, so all-air and all-solid chunks skip those steps, and chunks above a known all-air chunk in the same column are filled with air without running terrain generation. In a headless benchmark, chunks around spawn finish loading 1.58× faster with identical geometry.
 
 ## 0.0.7.c (2026-11-25)

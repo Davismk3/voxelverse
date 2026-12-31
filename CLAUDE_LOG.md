@@ -1012,3 +1012,24 @@ Changes:
 - main: the missing-assets dialog no longer tells players to move the folder, since translocation is handled. It remains as a fallback for genuinely missing folders.
 - Tested: a copy of the notarized package marked as downloaded (quarantine attribute from Chrome) and opened with `open` ran from /private/var/folders/.../AppTranslocation/.../Voxelverse.app, with its working folder set to the original Voxelverse-macOS folder; it found its assets and kept running. The dev build and both Release builds compile (the Windows build shows the existing WIN32_LEAN_AND_MEAN redefinition warning). Rebuilt, notarized (accepted) and repackaged with other/scripts/package_applications.sh.
 - Not done: these are undocumented Apple functions; if a future macOS changes them, the lookup falls back and the missing-assets dialog appears again.
+
+Entry 54 - Make A Fresh Clone Of The Repo Build
+
+Date: 2026-12-31
+
+File: other/CMakeLists.txt (new in the repo), other/cmake/BundleGlfw.cmake (new in the repo), app/app_config.hpp (new in the repo), app/app_vendor/glad/ and app/app_vendor/stb/ (new, vendored), README.md (Prerequisites, Building from source)
+
+TL;DR: A fresh clone of the public repo couldn't build. other/ (the CMake files the README tells you to run) and app/app_config.hpp had never been committed, and glad and stb were read from Game Engine/Voxel Engine/vendor outside the project. That glad was also a macOS-only stub. The build files and dependencies are now in the repo, and one CMakeLists covers macOS, Windows and Linux. Entry 53 is skipped because it's reserved for the uncommitted web-branch work.
+
+Lines: 33 added, 1 significantly edited, 1 slightly edited, 7 removed (other/CMakeLists.txt). Unchanged copies of Michael's files: other/CMakeLists.txt otherwise, other/cmake/BundleGlfw.cmake, app/app_config.hpp. Vendored, unchanged: glad, stb. README: about 15 lines rewritten (README isn't tagged).
+
+Changes:
+- other/CMakeLists.txt: copied from the working project (Pixel Planets (C++)/voxelverse/other/). VOXEL_ENGINE_VENDOR_DIR now defaults to app/app_vendor.
+- glad: the shared Voxel Engine glad only includes <OpenGL/gl3.h> on Apple and <GL/gl.h> (OpenGL 1.1) elsewhere, and its gladLoadGL() does nothing. The repo now vendors the real glad 2.0.8 loader (gl:core=3.3) that the Windows test build already used (other/test_builds/windows_application/vendor/glad). window.cpp already calls gladLoadGL(glfwGetProcAddress), so macOS now loads GL functions through glad as well.
+- stb: stb_image.h and stb_image_write.h copied from the Voxel Engine vendor folder.
+- GLFW: find_package(glfw3) moved above add_executable. If GLFW isn't installed, GLFW 3.4 is fetched and built with FetchContent, the same way as the Windows test build.
+- Linking: Cocoa and IOKit only on macOS. On Windows: gdi32, plus NOGDI and WIN32_LEAN_AND_MEAN (from the Windows test build). On Linux: CMAKE_DL_LIBS. The old target_link_libraries block is commented out.
+- macOS dylib bundling (BundleGlfw.cmake) now runs only when an installed GLFW is used. A fetched GLFW is linked statically, so there is nothing to bundle.
+- README: removed the vendoring TODO, marked GLFW as optional, said glad and stb are included, and added Linux and Windows steps, marked untested.
+- Tested on macOS: in a fresh clone of the commit, configured, built with Homebrew GLFW, and ran for 6 seconds (the window opened; the only output was the existing "Regular windows do not have icons" GLFW message). The fetch-GLFW fallback (-DCMAKE_DISABLE_FIND_PACKAGE_glfw3=TRUE) also builds, with GLFW linked statically.
+- Not done: Windows (MSVC) and Linux builds are untested. The Windows release is still built by other/scripts/package_applications.sh with the mingw toolchain, which isn't in the repo. The README's gameplay GIF TODO is still open.
